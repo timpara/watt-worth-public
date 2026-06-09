@@ -28,10 +28,10 @@ REGION = "DE"
 
 def _default_data_dir() -> Path:
     """Resolve data directory: repo structure if available, else CWD."""
-    # If running from the repo (development mode)
-    repo_dir = Path(__file__).parent.parent.parent / "data" / "german_market"
-    if repo_dir.exists():
-        return repo_dir
+    # Check if we're in the repo (pyproject.toml exists at the expected root)
+    repo_root = Path(__file__).parent.parent.parent
+    if (repo_root / "pyproject.toml").exists():
+        return repo_root / "data" / "german_market"
     # Otherwise use current working directory (e.g., Colab, scripts)
     return Path.cwd() / "data" / "german_market"
 
