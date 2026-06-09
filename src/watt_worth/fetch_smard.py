@@ -24,7 +24,19 @@ import requests
 SMARD_BASE_URL = "https://www.smard.de/app/chart_data"
 FILTER_DAY_AHEAD = 4169  # Day-ahead spot price DE/LU
 REGION = "DE"
-DATA_DIR = Path(__file__).parent.parent.parent / "data" / "german_market"
+
+
+def _default_data_dir() -> Path:
+    """Resolve data directory: repo structure if available, else CWD."""
+    # If running from the repo (development mode)
+    repo_dir = Path(__file__).parent.parent.parent / "data" / "german_market"
+    if repo_dir.exists():
+        return repo_dir
+    # Otherwise use current working directory (e.g., Colab, scripts)
+    return Path.cwd() / "data" / "german_market"
+
+
+DATA_DIR = _default_data_dir()
 
 
 def get_available_timestamps() -> list[int]:
@@ -117,10 +129,11 @@ def fetch_prices(
     return df
 
 
-def save_prices(df: pd.DataFrame, filename: str = "day_ahead_prices.csv") -> Path:
+def save_prices(df: pd.DataFrame, filename: str = "day_ahead_prices.csv", data_dir: Path | None = None) -> Path:
     """Save price data to CSV (parquet if pyarrow available, else CSV fallback)."""
-    DATA_DIR.mkdir(parents=True, exist_ok=True)
-    filepath = DATA_DIR / filename
+    out_dir = data_dir or DATA_DIR
+    out_dir.mkdir(parents=True, exist_ok=True)
+    filepath = out_dir / filename
     try:
         if filepath.suffix == ".parquet":
             df.to_parquet(filepath)
@@ -134,10 +147,11 @@ def save_prices(df: pd.DataFrame, filename: str = "day_ahead_prices.csv") -> Pat
     return filepath
 
 
-def load_prices(filename: str = "day_ahead_prices.csv") -> pd.DataFrame:
+def load_prices(filename: str = "day_ahead_prices.csv", data_dir: Path | None = None) -> pd.DataFrame:
     """Load previously saved price data."""
-    DATA_DIR.mkdir(parents=True, exist_ok=True)
-    filepath = DATA_DIR / filename
+    search_dir = data_dir or DATA_DIR
+    search_dir.mkdir(parents=True, exist_ok=True)
+    filepath = search_dir / filename
     # Try multiple extensions
     for ext in [filepath.suffix, ".csv", ".parquet"]:
         candidate = filepath.with_suffix(ext)
