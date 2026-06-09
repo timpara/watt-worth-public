@@ -50,6 +50,14 @@ python -m watt_worth.fetch_smard --start 2023-01-01 --end 2024-12-31
 jupyter notebook notebooks/01_bess_intrinsic_value.ipynb
 ```
 
+### Google Colab
+
+```python
+!pip install git+https://github.com/timpara/watt-worth-public.git --no-deps
+```
+
+All dependencies (numpy, scipy, pandas, matplotlib, requests) are pre-installed in Colab. The notebook fetches price data from the SMARD.de API automatically on first run.
+
 ## Requirements
 
 - Python >= 3.10
