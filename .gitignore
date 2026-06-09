@@ -1,0 +1,32 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+dist/
+build/
+.eggs/
+
+# Virtual environments
+.venv/
+venv/
+env/
+
+# Jupyter
+.ipynb_checkpoints/
+
+# IDE
+.vscode/
+.idea/
+
+# Data (large files, fetch via script)
+data/german_market/*.parquet
+data/german_market/*.csv
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Generated
+figures/*.png
+figures/*.pdf
